@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KURAYAMI-KAI | Members</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.85)),url("kurayami-bg.jpeg") center/cover fixed;color:#fff;font-family:Consolas,monospace;display:flex;align-items:center;justify-content:center;padding:20px}
+.terminal{width:100%;max-width:720px;height:480px;background:rgba(0,0,0,.88);border:1px solid rgba(255,255,255,.16);border-radius:7px;overflow:hidden;box-shadow:0 0 25px rgba(30,100,255,.15)}
+.topbar{padding:15px 20px;border-bottom:1px solid #222;display:flex;justify-content:space-between;color:#60a5fa;font-weight:bold}
+.close{color:white}.content{padding:25px 32px}.path{color:#60a5fa;margin-bottom:8px;font-weight:bold}.group{color:white;margin-bottom:5px}
+.member-list{height:330px;overflow-y:auto;padding-right:10px}
+.member-list::-webkit-scrollbar{width:5px}.member-list::-webkit-scrollbar-thumb{background:#2563eb;border-radius:10px}
+.member{display:flex;align-items:center;gap:12px;padding:5px 0;color:#e5e7eb;font-size:14px;transition:.2s}
+.member:hover{color:#60a5fa;text-shadow:0 0 8px #2563eb;transform:translateX(5px)}
+.tree{color:#3b82f6}.footer{border-top:1px solid #222;padding:12px 20px;color:#60a5fa;font-size:12px;display:flex;justify-content:space-between}.blue{color:#3b82f6}
+@media(max-width:600px){.terminal{height:440px}.content{padding:20px}.member-list{height:295px}}
+</style>
+</head>
+<body>
+<div class="terminal">
+  <div class="topbar"><span>C:\\KURAYAMI-KAI\\MEMBERS</span><span class="close">×</span></div>
+  <div class="content">
+    <div class="path">C:\\System\\KURAYAMI-KAI\\Members</div>
+    <div class="group">kurayami_kai</div>
+    <div class="member-list" id="memberList"></div>
+  </div>
+  <div class="footer"><span><span class="blue">●</span> SYSTEM ONLINE</span><span id="total"></span></div>
+</div>
+<script>
+const members=["DEB","SHOTTA","WZZ","HARLEM","WESLEY","YANIE","JUJU","ARIA","JADE","CAPO","KAZU",];
+const list=document.getElementById("memberList");
+members.forEach((name,index)=>{
+  const member=document.createElement("div");member.className="member";
+  const tree=document.createElement("span");tree.className="tree";tree.textContent=index===members.length-1?"└──":"├──";
+  const username=document.createElement("span");username.textContent=name;
+  member.append(tree,username);list.appendChild(member);
+});
+document.getElementById("total").textContent="TOTAL: "+members.length+" MEMBERS";
+</script>
+</body>
+</html>
